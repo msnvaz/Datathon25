@@ -1,0 +1,12 @@
+{
+  "main_categories": {
+    "hamming_loss": 0.49666666666666665,
+    "jaccard_score": 0.5033333333333333,
+    "subset_accuracy": 0.0
+  },
+  "subcategories": {
+    "hamming_loss": 0.32125,
+    "jaccard_score": 0.04375,
+    "subset_accuracy": 0.07
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "model_type": "your_model_type",
+  "framework": "your_framework",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "classes": [
+    "Road Issues",
+    "Public Cleanliness",
+    "Environmental Issues",
+    "Vandalism Issues",
+    "Infrastructure Issues"
+  ],
+  "subcategories": {
+    "Road Issues": [
+      "Pothole Issues",
+      "Damaged Road Issues",
+      "Illegal Parking Issues",
+      "Broken Road Sign Issues"
+    ],
+    "Public Cleanliness": [
+      "Littering/Garbage on Public Places",
+      "Overflowing Waste Bins",
+      "Unclean Public Toilets"
+    ],
+    "Environmental Issues": [
+      "Air Pollution",
+      "Water Pollution",
+      "Noise Pollution",
+      "Illegal Dumping"
+    ],
+    "Vandalism Issues": [
+      "Graffiti on Public Property",
+      "Damaged Public Facilities",
+      "Broken Street Lights",
+      "Vandalized Public Transport"
+    ],
+    "Infrastructure Issues": [
+      "Broken Sidewalks",
+      "Faulty Traffic Lights",
+      "Damaged Bridges",
+      "Poor Drainage"
+    ]
+  },
+  "confidence_threshold": 0.5,
+  "preprocessing": {
+    "resize": [
+      224,
+      224
+    ],
+    "normalize": true,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "version": "1.0.0",
+  "training_date": "2025-01-13"
+}
