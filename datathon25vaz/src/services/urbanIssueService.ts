@@ -2,7 +2,6 @@ import type { AnalysisResult } from '../types'
 import { ISSUE_CATEGORIES } from '../types'
 
 class UrbanIssueAnalysisService {
-  private baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
   /**
    * Analyzes an uploaded image for urban issues
@@ -10,36 +9,8 @@ class UrbanIssueAnalysisService {
    * @returns Promise with analysis results
    */
   async analyzeImage(file: File): Promise<AnalysisResult> {
-    const startTime = Date.now()
-
-    try {
-      // Create FormData for file upload
-      const formData = new FormData()
-      formData.append('image', file)
-
-      // Call the backend API
-      const response = await fetch(`${this.baseUrl}/api/analyze`, {
-        method: 'POST',
-        body: formData,
-      })
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
-      const data = await response.json()
-      
-      // Transform backend response to frontend format
-      return {
-        issues: data.issues,
-        anonymizedImageUrl: data.anonymized_image,
-        processingTime: Date.now() - startTime
-      }
-    } catch (error) {
-      console.error('Error calling backend API:', error)
-      // Fallback to simulation for demo purposes
-      return this.simulateAnalysis(file)
-    }
+    // Use simulation for demo purposes (no backend required)
+    return this.simulateAnalysis(file)
   }
 
   /**
@@ -80,39 +51,13 @@ class UrbanIssueAnalysisService {
 
   /**
    * Submits the analysis report to authorities
-   * @param result The analysis result to submit
-   * @param location Optional location data
+   * @param _result The analysis result to submit (unused in demo mode)
+   * @param _location Optional location data (unused in demo mode)
    */
-  async submitReport(result: AnalysisResult, location?: GeolocationPosition): Promise<{ reportId: string }> {
-    try {
-      const response = await fetch(`${this.baseUrl}/api/reports`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          issues: result.issues,
-          location: location ? {
-            latitude: location.coords.latitude,
-            longitude: location.coords.longitude,
-            accuracy: location.coords.accuracy
-          } : null,
-          timestamp: new Date().toISOString(),
-          processingTime: result.processingTime
-        }),
-      })
-
-      if (!response.ok) {
-        throw new Error('Failed to submit report')
-      }
-
-      const data = await response.json()
-      return { reportId: data.reportId }
-    } catch (error) {
-      // For demo purposes, return a mock report ID
-      console.log('Demo mode: Simulating report submission')
-      return { reportId: `REPORT_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` }
-    }
+  async submitReport(_result: AnalysisResult, _location?: GeolocationPosition): Promise<{ reportId: string }> {
+    // Demo mode: Simulate report submission (no backend required)
+    console.log('Demo mode: Simulating report submission')
+    return { reportId: `REPORT_${Date.now()}_${Math.random().toString(36).substr(2, 9)}` }
   }
 
   /**

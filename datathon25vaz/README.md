@@ -1,25 +1,16 @@
-# React + TypeScript + Vite
+# Urban Issue Reporter - Frontend Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-# Urban Issue Reporter
-
-A modern, AI-powered frontend application for reporting urban issues through image analysis. This application enables citizens to report problems like potholes, illegal parking, vandalism, and public cleanliness issues by simply uploading images.
+A modern frontend application for reporting urban issues through simulated AI image analysis. This application demonstrates how citizens could report problems like potholes, illegal parking, vandalism, and public cleanliness issues by uploading images.
 
 ## 🌟 Features
 
 ### Core Functionality
 - **Image Upload**: Drag-and-drop or browse to upload images
 - **Camera Integration**: Take photos directly from mobile devices
-- **AI-Powered Analysis**: Automatically classify urban issues into categories and subcategories
-- **Privacy Protection**: All images are automatically anonymized before processing
-- **Multi-Issue Detection**: Detect multiple issues in a single image
-- **Confidence Scoring**: Get confidence percentages for each detected issue
+- **Simulated AI Analysis**: Demo classification of urban issues into categories and subcategories
+- **Multi-Issue Detection**: Simulates detection of multiple issues in a single image
+- **Confidence Scoring**: Displays realistic confidence percentages for each detected issue
+- **Demo Mode**: Fully functional frontend without requiring backend services
 
 ### Issue Categories
 The system can detect and classify issues across multiple categories:
@@ -56,10 +47,10 @@ The system can detect and classify issues across multiple categories:
 ### User Experience
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
 - **Modern UI**: Clean, intuitive interface with smooth animations
-- **Real-time Processing**: Live feedback during image analysis
+- **Real-time Processing**: Live feedback during simulated image analysis
 - **Results Export**: Download analysis results as JSON
-- **Report Submission**: Submit reports to relevant authorities
-- **Location Integration**: Optional GPS location for context
+- **Mock Report Submission**: Simulates submitting reports to authorities
+- **Location Integration**: Optional GPS location for context (demo purposes)
 
 ## 🚀 Getting Started
 
@@ -103,8 +94,8 @@ src/
 ├── components/           # React components
 │   ├── ImageUpload.tsx  # Image upload interface
 │   └── AnalysisResults.tsx # Results display
-├── services/            # API services
-│   └── urbanIssueService.ts # Main service class
+├── services/            # Service layer
+│   └── urbanIssueService.ts # Demo simulation service
 ├── types/               # TypeScript type definitions
 │   └── index.ts         # Shared types and interfaces
 ├── App.tsx             # Main application component
@@ -113,40 +104,21 @@ src/
 └── index.css           # Global styles
 ```
 
-## 🔧 Configuration
+## 🎯 Demo Mode
 
-### Environment Variables
-Create a `.env` file in the root directory:
+This is a **frontend-only demo application** that simulates AI-powered urban issue detection:
 
-```env
-VITE_API_URL=http://localhost:8000  # Backend API URL
-```
+- **Simulated Processing**: Realistic processing times (1-4 seconds)
+- **Random Classifications**: Generates believable issue categories and subcategories
+- **Confidence Scores**: Shows realistic confidence percentages (70-100%)
+- **Mock Reports**: Provides simulated report IDs
+- **No Backend Required**: Fully functional without server dependencies
 
-### Backend Integration
-The frontend is designed to work with a machine learning backend that provides:
-
-1. **Image Anonymization Endpoint**
-   - `POST /api/anonymize`
-   - Accepts: multipart/form-data with image file
-   - Returns: anonymized image and metadata
-
-2. **Issue Classification Endpoint**
-   - `POST /api/classify`
-   - Accepts: multipart/form-data with anonymized image
-   - Returns: detected issues with confidence scores
-
-3. **Report Submission Endpoint**
-   - `POST /api/reports`
-   - Accepts: JSON with analysis results and location
-   - Returns: report ID and confirmation
-
-## 🧪 Demo Mode
-
-The application includes a demo mode that simulates the AI analysis process:
-- Generates realistic processing times (1-4 seconds)
-- Returns randomized issue classifications
-- Simulates confidence scores (70-100%)
-- Provides mock report IDs
+### Simulated Features
+- Image anonymization (uses original image for demo)
+- AI classification of urban issues
+- Report submission to authorities
+- Processing time simulation
 
 ## 🎨 Design System
 
@@ -173,13 +145,6 @@ The application includes a demo mode that simulates the AI analysis process:
 - Camera integration for mobile devices
 - Optimized image handling for mobile networks
 
-## 🔒 Privacy & Security
-
-- **Image Anonymization**: All uploaded images are processed to remove identifying information
-- **No Data Storage**: Images are processed in real-time without permanent storage
-- **Location Privacy**: GPS location is optional and used only for report context
-- **Secure Communication**: All API communications use HTTPS
-
 ## 🤝 Contributing
 
 1. Fork the repository
@@ -196,21 +161,30 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 For support and questions:
 - Create an issue in the GitHub repository
-- Check the documentation in the `/docs` folder
-- Review the API documentation for backend integration
+- Check the documentation for frontend setup
 
 ## 🚀 Future Enhancements
 
+- [ ] Integration with real AI/ML backend services
 - [ ] Real-time image preview with issue highlighting
 - [ ] Batch image processing
-- [ ] Report tracking and status updates
 - [ ] Integration with city management systems
 - [ ] Offline mode for areas with poor connectivity
 - [ ] Multi-language support
 - [ ] Historical report analytics
 - [ ] Community voting on issue priority
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## ⚛️ React + TypeScript + Vite
+
+This project is built with:
+- **React 18** for UI components
+- **TypeScript** for type safety
+- **Vite** for fast development and building
+- **ESLint** for code quality
+
+### Development Tools
+
+You can also install additional React-specific ESLint plugins:
 
 ```js
 // eslint.config.js
